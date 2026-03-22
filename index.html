@@ -3,270 +3,153 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>La Vue Bani Marin | Ultra-Premium Experience</title>
-    
-    <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@700&family=Cairo:wght@400;600;900&family=Outfit:wght@300;600;900&display=swap" rel="stylesheet">
+    <title>La Vue Bani Marin | منظر بني مرين</title>
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@700&family=Cairo:wght@400;700;900&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"/>
-    
     <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
-    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
-
     <style>
-        :root {
-            --primary: #2d5a27; /* الأخضر الملكي للمطعم */
-            --accent: #c5a059;  /* لون الذهب */
-            --dark: #0f172a;
-            --light: #f8fafc;
-            --glass: rgba(255, 255, 255, 0.8);
+        :root { --primary: #2d5a27; --gold: #c5a059; --dark: #1a1a1a; --light: #fdfdfd; }
+        * { margin: 0; padding: 0; box-sizing: border-box; transition: 0.3s; }
+        body { font-family: 'Cairo', sans-serif; background: var(--light); color: var(--dark); overflow-x: hidden; }
+
+        /* --- Header --- */
+        header { background: rgba(255,255,255,0.95); backdrop-filter: blur(10px); padding: 15px 8%; display: flex; justify-content: space-between; align-items: center; position: sticky; top: 0; z-index: 1000; box-shadow: 0 2px 15px rgba(0,0,0,0.05); }
+        .logo { font-family: 'Amiri', serif; font-size: 28px; color: var(--primary); font-weight: 900; text-decoration: none; }
+        .lang-btn { background: var(--gold); color: white; border: none; padding: 8px 15px; border-radius: 20px; cursor: pointer; font-weight: bold; }
+
+        /* --- Hero Section (صورة واجهة المحل التي أرسلتها) --- */
+        .hero { 
+            height: 65vh; 
+            background: linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.4)), url('https://raw.githubusercontent.com/YOUN936/la-vue-banimarin/main/WhatsApp%20Image%202026-03-22%20at%2015.09.10.jpeg');
+            background-size: cover; background-position: center;
+            display: flex; flex-direction: column; justify-content: center; align-items: center;
+            color: white; text-align: center; padding: 20px; border-bottom: 8px solid var(--gold);
         }
+        .hero h1 { font-family: 'Amiri', serif; font-size: clamp(35px, 8vw, 60px); margin-bottom: 10px; text-shadow: 2px 2px 10px rgba(0,0,0,0.5); }
 
-        * { margin: 0; padding: 0; box-sizing: border-box; transition: all 0.4s cubic-bezier(0.23, 1, 0.32, 1); }
-        
-        body { 
-            font-family: 'Cairo', 'Outfit', sans-serif; 
-            background: var(--light); 
-            color: var(--dark); 
-            line-height: 1.6;
-            overflow-x: hidden;
+        /* --- Gallery Section (صور الديكور الداخلي) --- */
+        .gallery { padding: 50px 8%; background: #fff; }
+        .gallery-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 15px; }
+        .gallery-grid img { width: 100%; height: 250px; object-fit: cover; border-radius: 15px; border: 3px solid #eee; }
+
+        /* --- Menu Section --- */
+        .container { padding: 50px 8%; }
+        .section-title { text-align: center; margin-bottom: 40px; font-size: 32px; color: var(--primary); position: relative; padding-bottom: 10px; }
+        .section-title::after { content: ''; width: 50px; height: 3px; background: var(--gold); position: absolute; bottom: 0; left: 50%; transform: translateX(-50%); }
+
+        .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 20px; }
+        .item-card { 
+            background: white; border-radius: 20px; padding: 25px; border: 1px solid #eee; 
+            display: flex; justify-content: space-between; align-items: center; cursor: pointer;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.02);
         }
+        .item-card:hover { transform: translateY(-5px); border-color: var(--gold); box-shadow: 0 10px 25px rgba(45,90,39,0.1); }
+        .item-price { font-weight: 900; color: var(--gold); font-size: 22px; }
 
-        /* --- Header Luxury --- */
-        header {
-            position: fixed; top: 0; width: 100%; z-index: 2000;
-            background: var(--glass); backdrop-filter: blur(15px);
-            padding: 15px 8%; display: flex; justify-content: space-between; align-items: center;
-            border-bottom: 1px solid rgba(0,0,0,0.05);
-        }
-
-        .logo { font-family: 'Amiri', serif; font-size: 30px; font-weight: 900; color: var(--primary); text-decoration: none; }
-        
-        .nav-actions { display: flex; gap: 20px; align-items: center; }
-        
-        .lang-toggle {
-            background: var(--primary); color: white; border: none; padding: 8px 20px;
-            border-radius: 50px; cursor: pointer; font-weight: 700; font-size: 14px;
-        }
-
-        /* --- Hero Section --- */
-        .hero {
-            height: 80vh; 
-            background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), url('https://i.ibb.co/L6D9v6Q/IMG-20260322-150910.jpg');
-            background-size: cover; background-position: center; background-attachment: fixed;
-            display: flex; align-items: center; justify-content: center; text-align: center; color: white;
-            padding: 0 10%;
-        }
-
-        .hero-content h1 { font-family: 'Amiri', serif; font-size: clamp(40px, 8vw, 80px); margin-bottom: 20px; line-height: 1.1; }
-        .hero-content p { font-size: 20px; opacity: 0.9; max-width: 700px; margin: 0 auto; }
-
-        /* --- Menu Grid --- */
-        .container { padding: 80px 10%; }
-        .section-header { text-align: center; margin-bottom: 60px; }
-        .section-header h2 { font-size: 40px; color: var(--primary); margin-bottom: 10px; }
-        .divider { width: 80px; height: 4px; background: var(--accent); margin: 0 auto; border-radius: 2px; }
-
-        .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 30px; }
-
-        .card {
-            background: white; border-radius: 30px; overflow: hidden;
-            box-shadow: 0 10px 40px rgba(0,0,0,0.03); border: 1px solid #f0f0f0;
-            position: relative; cursor: pointer;
-        }
-
-        .card:hover { transform: translateY(-15px); box-shadow: 0 30px 60px rgba(45, 90, 39, 0.15); border-color: var(--accent); }
-
-        .card-img { height: 220px; background-size: cover; background-position: center; transition: 0.8s; }
-        .card:hover .card-img { transform: scale(1.1); }
-
-        .card-body { padding: 25px; }
-        .card-body h3 { font-size: 22px; margin-bottom: 10px; }
-        .card-body p { color: #64748b; font-size: 14px; margin-bottom: 20px; }
-        
-        .card-footer { display: flex; justify-content: space-between; align-items: center; }
-        .price { font-size: 24px; font-weight: 900; color: var(--primary); }
-        .btn-add { 
-            background: var(--dark); color: white; border: none; width: 45px; height: 45px; 
-            border-radius: 15px; cursor: pointer; display: flex; align-items: center; justify-content: center;
-        }
-        .card:hover .btn-add { background: var(--accent); transform: rotate(90deg); }
-
-        /* --- Reviews --- */
-        .reviews { background: var(--primary); color: white; padding: 100px 10%; }
-        .review-card { background: rgba(255,255,255,0.1); backdrop-filter: blur(10px); padding: 40px; border-radius: 30px; border: 1px solid rgba(255,255,255,0.2); }
-        .stars { color: var(--accent); margin-bottom: 15px; }
-
-        /* --- Map Section --- */
-        .map-section { padding: 80px 10%; background: white; }
-        .map-container { 
-            height: 500px; border-radius: 40px; overflow: hidden; 
-            box-shadow: 0 30px 70px rgba(0,0,0,0.1); border: 10px solid white;
-        }
-
-        /* --- Sidebar Cart --- */
-        .sidebar {
-            position: fixed; right: -100%; top: 0; width: 450px; height: 100%;
-            background: white; z-index: 3000; box-shadow: -20px 0 80px rgba(0,0,0,0.2);
-            padding: 50px 40px; display: flex; flex-direction: column;
-        }
+        /* --- Cart & Sidebar --- */
+        .cart-float { position: fixed; bottom: 30px; left: 30px; background: var(--primary); color: white; padding: 18px 35px; border-radius: 50px; cursor: pointer; z-index: 2000; box-shadow: 0 15px 35px rgba(45,90,39,0.4); font-weight: 900; }
+        .sidebar { position: fixed; right: -100%; top: 0; width: 420px; height: 100%; background: white; z-index: 3000; padding: 50px 30px; box-shadow: -15px 0 50px rgba(0,0,0,0.1); transition: 0.5s cubic-bezier(0.77, 0, 0.175, 1); }
         .sidebar.active { right: 0; }
         [dir="ltr"] .sidebar { right: auto; left: -100%; }
         [dir="ltr"] .sidebar.active { left: 0; }
 
-        .cart-items { flex: 1; overflow-y: auto; margin: 30px 0; }
-        .cart-item { display: flex; justify-content: space-between; align-items: center; padding: 15px 0; border-bottom: 1px solid #eee; }
+        /* --- Footer --- */
+        footer { background: var(--dark); color: white; padding: 50px 8%; text-align: center; }
+        .map-frame { width: 100%; height: 400px; border-radius: 30px; overflow: hidden; border: 8px solid white; box-shadow: 0 20px 40px rgba(0,0,0,0.1); }
 
-        .btn-checkout {
-            background: #25d366; color: white; border: none; padding: 20px;
-            border-radius: 20px; font-size: 18px; font-weight: 900; cursor: pointer;
-            width: 100%; display: flex; justify-content: center; gap: 10px; align-items: center;
-        }
-
-        /* Floating Button */
-        .cart-float {
-            position: fixed; bottom: 40px; left: 40px; background: var(--primary);
-            color: white; padding: 20px 35px; border-radius: 50px; cursor: pointer;
-            z-index: 2500; box-shadow: 0 15px 40px rgba(45, 90, 39, 0.4); font-weight: 900;
-        }
-
-        footer { background: var(--dark); color: white; padding: 60px 10%; text-align: center; }
-
-        @media (max-width: 768px) {
-            .sidebar { width: 100%; }
-            header { padding: 15px 5%; }
-            .hero-content h1 { font-size: 40px; }
-        }
+        @media (max-width: 768px) { .sidebar { width: 100%; } .hero h1 { font-size: 35px; } }
     </style>
 </head>
 <body>
 
 <header>
-    <a href="#" class="logo" id="logo-text">منظر بني مرين</a>
-    <div class="nav-actions">
-        <button class="lang-toggle" onclick="toggleLang()" id="lang-btn">English</button>
-        <div onclick="toggleCart()" style="cursor: pointer; font-size: 20px; position: relative;">
-            <i class="fa-solid fa-basket-shopping"></i>
-            <span id="badge" style="position: absolute; -10px; right: -10px; background: var(--accent); color: white; width: 20px; height: 20px; border-radius: 50%; font-size: 12px; display: flex; align-items: center; justify-content: center;">0</span>
-        </div>
-    </div>
+    <a href="#" class="logo" id="lText">منظر بني مرين</a>
+    <button class="lang-btn" onclick="toggleLang()" id="btnLang">English</button>
 </header>
 
 <section class="hero">
-    <div class="hero-content animate__animated animate__fadeInUp">
-        <h1 id="h-title">مذاق أصيل.. وإطلالة ساحرة</h1>
-        <p id="h-sub">استمتع بتجربة طعام استثنائية فوق تلال مدينة وزان التاريخية.</p>
+    <h1 id="hTitle">مذاق أصيل.. وإطلالة ساحرة</h1>
+    <p id="hSub" style="font-size: 1.2rem;">أرقى تجربة طعام في مدينة وزان</p>
+</section>
+
+<section class="gallery">
+    <div class="gallery-grid">
+        <img src="https://raw.githubusercontent.com/YOUN936/la-vue-banimarin/main/WhatsApp%20Image%202026-03-22%20at%2015.09.02.jpeg" alt="Interior">
+        <img src="https://raw.githubusercontent.com/YOUN936/la-vue-banimarin/main/WhatsApp%20Image%202026-03-22%20at%2015.09.04.jpeg" alt="View">
+        <img src="https://raw.githubusercontent.com/YOUN936/la-vue-banimarin/main/WhatsApp%20Image%202026-03-22%20at%2015.09.04%D8%AA%D8%B9.jpeg" alt="Atmosphere">
     </div>
 </section>
 
 <div class="container">
-    <div class="section-header">
-        <h2 id="m-title">قائمة الطعام</h2>
-        <div class="divider"></div>
-    </div>
-    <div class="grid" id="menu-grid">
-        </div>
+    <h2 class="section-title" id="mTitle">قائمة الاستلام 🥡</h2>
+    <div class="grid" id="menuGrid"></div>
 </div>
 
-<section class="reviews">
-    <div class="section-header">
-        <h2 style="color: white;" id="r-title">ماذا يقول زوارنا؟</h2>
-        <div class="divider"></div>
-    </div>
-    <div class="grid" id="reviews-grid">
-        </div>
-</section>
-
-<section class="map-section">
-    <div class="section-header">
-        <h2 id="l-title">موقعنا المتميز</h2>
-        <div class="divider"></div>
-    </div>
-    <div class="map-container">
-        <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3265.412437346!2d-5.594732!3d34.805378!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zMzTCsDQ4JzE5LjQiTiA1wrAzNSc0MS4wIlc!5e0!3m2!1sar!2sma!4v1620000000000" width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy"></iframe>
+<section class="container" style="background: #f4f7f4; border-radius: 50px; margin: 0 5%;">
+    <h2 class="section-title" id="locTitle">موقعنا 📍</h2>
+    <div class="map-frame">
+        <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3264.4567!2d-5.58!3d34.8!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zMzTCsDQ4JzAwLjAiTiA1wrAzNCc0OC4wIlc!5e0!3m2!1sen!2sma!4v1620000000000" width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy"></iframe>
     </div>
 </section>
 
 <footer>
-    <h2 style="font-family: 'Amiri'; color: var(--accent); font-size: 40px;">Bani Marin View</h2>
-    <p style="margin: 20px 0; opacity: 0.6;" id="f-text">جميع الحقوق محفوظة © 2026 - وزان، المغرب</p>
-    <div style="display: flex; justify-content: center; gap: 20px; font-size: 24px;">
-        <i class="fa-brands fa-instagram"></i>
-        <i class="fa-brands fa-facebook"></i>
-        <i class="fa-brands fa-whatsapp"></i>
+    <h2 style="font-family:'Amiri'; color:var(--gold); font-size: 40px;">Bani Marin View</h2>
+    <p id="fText" style="opacity: 0.7;">جميع الحقوق محفوظة 2026 © وزان، المغرب</p>
+    <div style="margin-top: 20px; font-size: 25px;">
+        <i class="fab fa-instagram" style="margin: 0 15px;"></i>
+        <i class="fab fa-facebook" style="margin: 0 15px;"></i>
+        <i class="fab fa-whatsapp" style="margin: 0 15px;"></i>
     </div>
 </footer>
 
-<div class="sidebar" id="sidebar">
-    <div style="display: flex; justify-content: space-between; align-items: center;">
-        <h2 id="cart-title">طلباتك الحالية</h2>
-        <i class="fa-solid fa-xmark fa-2xl" onclick="toggleCart()" style="cursor: pointer;"></i>
-    </div>
-    <div class="cart-items" id="cart-content"></div>
-    <div>
-        <div style="display: flex; justify-content: space-between; font-size: 26px; font-weight: 900; margin-bottom: 25px;">
-            <span id="total-label">المجموع:</span>
-            <span id="total-price">0 DH</span>
-        </div>
-        <button class="btn-checkout" onclick="checkout()">
-            <i class="fa-brands fa-whatsapp"></i>
-            <span id="btn-label">إرسال الطلب</span>
-        </button>
-    </div>
+<div class="cart-float" onclick="toggleCart()">
+    <i class="fas fa-shopping-basket"></i> <span id="cLabel">سلتي</span> (<span id="count">0</span>)
 </div>
 
-<div class="cart-float" onclick="toggleCart()">
-    <i class="fa-solid fa-utensils"></i> <span id="float-label">سلتي</span> (<span id="count">0</span>)
+<div class="sidebar" id="sidebar">
+    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:40px;">
+        <h2 id="cartT" style="color: var(--primary);">سلة الطلبات</h2>
+        <i class="fas fa-times fa-2xl" onclick="toggleCart()" style="cursor:pointer; color: #ccc;"></i>
+    </div>
+    <div id="cartItems" style="height:55vh; overflow-y:auto; padding-right: 5px;"></div>
+    <div style="border-top:2px solid #f0f0f0; padding-top:25px;">
+        <div style="display:flex; justify-content:space-between; font-size:26px; font-weight:900;">
+            <span id="totL">المجموع:</span>
+            <span id="totalPrice" style="color: var(--primary);">0 DH</span>
+        </div>
+        <button onclick="sendOrder()" style="width:100%; background:#25d366; color:white; border:none; padding:22px; border-radius:18px; margin-top:30px; font-weight:900; font-size:20px; cursor:pointer; box-shadow: 0 10px 20px rgba(37,211,102,0.2);" id="sBtn">تأكيد الطلب (WhatsApp)</button>
+    </div>
 </div>
 
 <script>
     let lang = 'ar';
     let cart = [];
 
-    const db = {
+    const data = {
         ar: {
-            logo: "منظر بني مرين",
-            hTitle: "مذاق أصيل.. وإطلالة ساحرة",
-            hSub: "استمتع بتجربة طعام استثنائية فوق تلال مدينة وزان التاريخية.",
-            mTitle: "قائمة الاستلام 🥡",
-            rTitle: "شهادات نعتز بها ⭐",
-            lTitle: "موقعنا في وزان 📍",
-            cartTitle: "سلة الطلبات",
-            total: "المجموع:",
-            btn: "إرسال عبر الواتساب",
-            float: "سلتي",
-            footer: "جميع الحقوق محفوظة © 2026 - وزان، المغرب",
+            logo: "منظر بني مرين", hT: "مذاق أصيل.. وإطلالة ساحرة", hS: "أرقى تجربة طعام في مدينة وزان",
+            mT: "قائمة الاستلام 🥡", locT: "موقعنا بوزان 📍", cL: "سلتي",
+            tot: "المجموع:", sB: "تأكيد الطلب (WhatsApp)", fT: "جميع الحقوق محفوظة 2026 © وزان، المغرب", cT: "سلة الطلبات",
             items: [
-                { id: 1, n: "عصير بني مرين", p: 18, d: "مزيج منعش من التفاح والليمون الطازج.", img: "https://images.unsplash.com/photo-1544787210-2211d44b8867?w=500" },
-                { id: 2, n: "عصير زعزع الملكي", p: 28, d: "الأفوكادو مع الفواكه الجافة والمكسرات الفاخرة.", img: "https://images.unsplash.com/photo-1563223552-30d01fda3eaa?w=500" },
-                { id: 3, n: "حريرة وزانية كاملة", p: 25, d: "الحريرة المغربية مع التمر، الشباكية، والبيض.", img: "https://images.unsplash.com/photo-1541518763669-27fef04b14ea?w=500" },
-                { id: 4, n: "كريب نوتيلا بلوس", p: 22, d: "شوكولاتة نوتيلا مع قطع الموز واللوز.", img: "https://images.unsplash.com/photo-1519676867240-f03562e64548?w=500" }
-            ],
-            revs: [
-                { n: "سارة العلمي", r: "إطلالة خيالية وخدمة احترافية جداً." },
-                { n: "ياسين الوزاني", r: "أفضل مكان للاسترخاء في وزان، الطعام لذيذ جداً." }
+                {n:"عصير بني مرين", p:18, d:"تفاح طبيعي + ليمون منعش"},
+                {n:"عصير زعزع الملكي", p:28, d:"أفوكادو + فواكه جافة + مكسرات"},
+                {n:"حريرة وزانية كاملة", p:25, d:"مع التمر، الشباكية، والبيض"},
+                {n:"كريب نوتيلا بلوس", p:22, d:"شوكولاتة نوتيلا + موز + لوز"},
+                {n:"طاجين الغنم بالبرقوق", p:85, d:"لحم طري مع البرقوق واللوز"},
+                {n:"سلطة ملكية", p:45, d:"فواكه البحر وخضروات طازجة"}
             ]
         },
         en: {
-            logo: "Bani Marin View",
-            hTitle: "Authentic Taste & Divine View",
-            hSub: "Enjoy an exceptional dining experience atop the historic hills of Ouazzane.",
-            mTitle: "Takeaway Menu 🥡",
-            rTitle: "What Guests Say ⭐",
-            lTitle: "Our Prime Location 📍",
-            cartTitle: "Your Order",
-            total: "Total:",
-            btn: "Order via WhatsApp",
-            float: "My Cart",
-            footer: "All Rights Reserved © 2026 - Ouazzane, Morocco",
+            logo: "Bani Marin View", hT: "Authentic Taste & Divine View", hS: "The finest dining experience in Ouazzane",
+            mT: "Takeaway Menu 🥡", locT: "Our Location 📍", cL: "My Cart",
+            tot: "Total:", sB: "Confirm via WhatsApp", fT: "All Rights Reserved 2026 © Ouazzane", cT: "Your Cart",
             items: [
-                { id: 1, n: "Bani Marin Juice", p: 18, d: "Refreshing blend of fresh apple and lemon.", img: "https://images.unsplash.com/photo-1544787210-2211d44b8867?w=500" },
-                { id: 2, n: "Royal Zaaza Juice", p: 28, d: "Avocado with dried fruits and premium nuts.", img: "https://images.unsplash.com/photo-1563223552-30d01fda3eaa?w=500" },
-                { id: 3, n: "Royal Harira Soup", p: 25, d: "Traditional soup served with dates and eggs.", img: "https://images.unsplash.com/photo-1541518763669-27fef04b14ea?w=500" },
-                { id: 4, n: "Nutella Plus Crepe", p: 22, d: "Original Nutella with banana and almonds.", img: "https://images.unsplash.com/photo-1519676867240-f03562e64548?w=500" }
-            ],
-            revs: [
-                { n: "Sarah A.", r: "Dreamy view and very professional service." },
-                { n: "Yassin W.", r: "Best place to relax in Ouazzane, food is delicious." }
+                {n:"Bani Marin Juice", p:18, d:"Fresh Apple + Lemon mix"},
+                {n:"Royal Zaaza", p:28, d:"Avocado + Dried fruits + Nuts"},
+                {n:"Ouazzane Harira", p:25, d:"Traditional soup with dates"},
+                {n:"Nutella Crepe Plus", p:22, d:"Nutella + Banana + Almonds"},
+                {n:"Lamb Tagine", p:85, d:"Tender lamb with prunes"},
+                {n:"Royal Salad", p:45, d:"Seafood & Fresh vegetables"}
             ]
         }
     };
@@ -274,78 +157,58 @@
     function toggleLang() {
         lang = lang === 'ar' ? 'en' : 'ar';
         document.getElementById('app').dir = lang === 'ar' ? 'rtl' : 'ltr';
-        document.getElementById('app').lang = lang;
-        document.getElementById('lang-btn').innerText = lang === 'ar' ? 'English' : 'العربية';
+        document.getElementById('btnLang').innerText = lang === 'ar' ? 'English' : 'العربية';
         render();
     }
 
     function render() {
-        const c = db[lang];
-        document.getElementById('logo-text').innerText = c.logo;
-        document.getElementById('h-title').innerText = c.hTitle;
-        document.getElementById('h-sub').innerText = c.hSub;
-        document.getElementById('m-title').innerText = c.mTitle;
-        document.getElementById('r-title').innerText = c.rTitle;
-        document.getElementById('l-title').innerText = c.lTitle;
-        document.getElementById('cart-title').innerText = c.cartTitle;
-        document.getElementById('total-label').innerText = c.total;
-        document.getElementById('btn-label').innerText = c.btn;
-        document.getElementById('float-label').innerText = c.float;
-        document.getElementById('f-text').innerText = c.footer;
+        const c = data[lang];
+        document.getElementById('lText').innerText = c.logo;
+        document.getElementById('hTitle').innerText = c.hT;
+        document.getElementById('hSub').innerText = c.hS;
+        document.getElementById('mTitle').innerText = c.mT;
+        document.getElementById('locTitle').innerText = c.locT;
+        document.getElementById('cLabel').innerText = c.cL;
+        document.getElementById('totL').innerText = c.tot;
+        document.getElementById('sBtn').innerText = c.sB;
+        document.getElementById('fText').innerText = c.fT;
+        document.getElementById('cartT').innerText = c.cT;
 
-        document.getElementById('menu-grid').innerHTML = c.items.map(i => `
-            <div class="card animate__animated animate__fadeInUp">
-                <div class="card-img" style="background-image: url('${i.img}')"></div>
-                <div class="card-body">
-                    <h3>${i.n}</h3>
-                    <p>${i.d}</p>
-                    <div class="card-footer">
-                        <span class="price">${i.p} DH</span>
-                        <button class="btn-add" onclick="addToCart('${i.n}', ${i.p})">
-                            <i class="fa-solid fa-plus"></i>
-                        </button>
-                    </div>
-                </div>
+        document.getElementById('menuGrid').innerHTML = c.items.map(i => `
+            <div class="item-card" onclick="add('${i.n}', ${i.p})">
+                <div><strong style="font-size:1.2rem;">${i.n}</strong><br><small style="color:#777;">${i.d}</small></div>
+                <div class="item-price">${i.p} DH</div>
             </div>
         `).join('');
-
-        document.getElementById('reviews-grid').innerHTML = c.revs.map(r => `
-            <div class="review-card">
-                <div class="stars">★★★★★</div>
-                <strong>${r.n}</strong>
-                <p style="margin-top:10px; font-style: italic;">"${r.r}"</p>
-            </div>
-        `).join('');
-        updateCartUI();
     }
 
-    function addToCart(n, p) {
+    function add(n, p) {
         cart.push({n, p});
-        updateCartUI();
-        confetti({ particleCount: 50, spread: 60, origin: { y: 0.9 }, colors: ['#2d5a27', '#c5a059'] });
+        update();
+        Swal.fire({ title: lang === 'ar' ? 'تمت الإضافة' : 'Added!', icon: 'success', toast: true, position: 'top-end', showConfirmButton: false, timer: 1000 });
     }
 
-    function updateCartUI() {
+    function update() {
         document.getElementById('count').innerText = cart.length;
-        document.getElementById('badge').innerText = cart.length;
-        document.getElementById('total-price').innerText = cart.reduce((s, i) => s + i.p, 0) + " DH";
-        document.getElementById('cart-content').innerHTML = cart.map((i, idx) => `
-            <div class="cart-item">
+        document.getElementById('totalPrice').innerText = cart.reduce((s, i) => s + i.p, 0) + " DH";
+        document.getElementById('cartItems').innerHTML = cart.map((i, idx) => `
+            <div style="display:flex; justify-content:space-between; margin-bottom:15px; background:#f9f9f9; padding:15px; border-radius:12px; border:1px solid #eee;">
                 <span>${i.n}</span>
-                <strong>${i.p} DH <i class="fa-solid fa-trash-can" style="color:#ff4757; margin-left:15px; cursor:pointer;" onclick="remove(${idx})"></i></strong>
+                <strong>${i.p} DH <i class="fas fa-trash" style="color:#ff4757; margin-left:15px; cursor:pointer" onclick="del(${idx})"></i></strong>
             </div>
         `).join('');
     }
 
-    function remove(idx) { cart.splice(idx, 1); updateCartUI(); }
+    function del(idx) { cart.splice(idx, 1); update(); }
     function toggleCart() { document.getElementById('sidebar').classList.toggle('active'); }
 
-    function checkout() {
-        if(cart.length === 0) return Swal.fire({ icon: 'error', title: lang === 'ar' ? 'السلة فارغة' : 'Empty Cart' });
-        let msg = lang === 'ar' ? "طلب جديد من La Vue Bani Marin:\n" : "New Order from La Vue Bani Marin:\n";
-        cart.forEach(i => msg += `• ${i.n} (${i.p} DH)\n`);
-        msg += `\nTotal: ${document.getElementById('total-price').innerText}`;
-        window.open(`https://wa.me/212808655555?text=${encodeURIComponent(msg)}`);
+    function sendOrder() {
+        if(cart.length === 0) return Swal.fire(lang === 'ar' ? 'السلة فارغة' : 'Cart is empty');
+        let txt = lang === 'ar' ? "*طلب جديد من منظر بني مرين* 🥡\n\n" : "*New Takeaway Order* 🥡\n\n";
+        cart.forEach(i => txt += `• ${i.n} (${i.p} DH)\n`);
+        txt += `\n💰 *المجموع: ${document.getElementById('totalPrice').innerText}*`;
+        txt += lang === 'ar' ? "\n\nسأحضر لاستلام الطلب بعد 20 دقيقة." : "\n\nI will pick it up in 20 minutes.";
+        window.open(`https://wa.me/212655555668?text=${encodeURIComponent(txt)}`);
     }
 
     render();
